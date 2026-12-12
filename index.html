@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172554">
-<title>タカヒサのQRチャット</title>
+<title>学校内chat 無敵チャット！</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1224;--panel:#17233d;--line:#31415f;--accent:#67e8f9;--muted:#a8b5cc;--chat-bg:#0c1730}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1224,#172554);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
@@ -24,11 +24,11 @@ input,select{width:100%;padding:13px;border-radius:11px;border:1px solid var(--l
 <main>
  <header class="hero"><h1>💬 タカヒサのQRチャット</h1><p>同じWi-Fi内で、QRコードを使って直接接続する試作品</p></header>
  <section class="card"><h2>① あなたの名前</h2><input id="nickname" maxlength="20" placeholder="ニックネーム（例：タカヒサ）"><div class="row"><button id="hostBtn">ルームを作る（親機）</button><button id="joinBtn" class="secondary">友達のQRから参加</button></div><p class="small">親機がチャットを開いたままにして、参加者ごとに招待QRを作るよ。アカウント登録は不要！</p></section>
- <section id="hostPanel" class="card hidden"><h2>② 友達を招待</h2><p class="small">参加者1人ずつ招待QRを作り、返事QRを読み取ってね。接続済みの友達は切断されないよ。</p><div class="row"><button id="inviteBtn">招待QRを作る</button><button id="scanAnswerBtn" class="secondary">返事QRを読み取る</button><button id="cancelInviteBtn" class="secondary">招待を取り消す</button></div><p id="hostState" class="status">まだ招待していないよ。</p><div id="hostQrWrap" class="hidden"><div id="hostQr"></div><p class="small">友達はiPhone/iPadのカメラで読み取ってSafariで開いてね。</p></div><video id="camera" playsinline></video><canvas id="scanCanvas" class="hidden"></canvas></section>
- <section id="joinPanel" class="card hidden"><h2>② 親機に接続</h2><p class="small">親機の招待QRをカメラで読み取るか、招待リンクをこのページで開いてね。</p><button id="scanInviteBtn">招待QRを読み取る</button><video id="joinCamera" playsinline></video><canvas id="joinCanvas" class="hidden"></canvas><p id="joinState" class="status">招待QRを待っているよ。</p><div id="answerWrap" class="hidden"><p class="small">この返事QRを親機に読み取ってもらってね。</p><div id="answerQr"></div></div></section>
+ <section id="hostPanel" class="card hidden"><h2>② 友達を招待</h2><p class="small">参加者1人ずつ招待QRを作り、返事QRを読み取レかす！接続済みの友達は切断するぞ？。</p><div class="row"><button id="inviteBtn">招待QRを作る</button><button id="scanAnswerBtn" class="secondary">返事QRを読み取る</button><button id="cancelInviteBtn" class="secondary">招待を取り消す</button></div><p id="hostState" class="status">まだ招待していないよ。</p><div id="hostQrWrap" class="hidden"><div id="hostQr"></div><p class="small">友達はiPhone/iPadのカメラで読み取ってSafariで開いてね。</p></div><video id="camera" playsinline></video><canvas id="scanCanvas" class="hidden"></canvas></section>
+ <section id="joinPanel" class="card hidden"><h2>② 親機に接続</h2><p class="small">親機の招待QRをカメラで読み取るか、招待リンクをこのページで開け。</p><button id="scanInviteBtn">招待QRを読み取る</button><video id="joinCamera" playsinline></video><canvas id="joinCanvas" class="hidden"></canvas><p id="joinState" class="status">招待QRを待っているよ。</p><div id="answerWrap" class="hidden"><p class="small">この返事QRを親機に読み取ってもらってね。</p><div id="answerQr"></div></div></section>
  <section id="chatPanel" class="card hidden"><h2>③ チャット <span id="peerCount" class="tag">接続 0人</span></h2><div class="small">参加者一覧</div><div id="participants"><span class="tag">まだ参加者はいないよ</span></div><div class="chat-tools"><select id="recipient" aria-label="送信先"><option value="all">全員（グループ）</option></select><label class="small">背景色 <input id="bgColor" type="color" value="#0c1730" aria-label="チャット背景色"></label><button id="resetBg" class="secondary">初期色に戻す</button></div><div id="messages" aria-live="polite"></div><div class="row"><input id="message" placeholder="メッセージを入力" style="flex:1;min-width:150px;margin:0"><button id="sendBtn">送信</button></div><div class="row" style="margin-top:9px"><label class="filebtn" for="photoInput">写真を選択</label><input id="photoInput" type="file" accept="image/jpeg,image/png"><span id="photoState" class="small">JPEG・PNG（送信時に縮小します）</span></div><p class="small">DMと写真は親機が宛先を確認して中継するよ。写真データは中継のため親機を通るよ。</p></section>
  <section class="card"><h2>⚠️ 試作品について</h2><p class="small">WebRTCの直接通信を使い、通信中継サービスやアカウント登録を使わない設計だよ。QR表示・読み取りライブラリはCDNから読み込むため、最初のページ表示時にはインターネット接続が必要。</p><p class="small">同じWi-Fi内の少人数テスト用。STUN/TURNサーバー、インターネット越しの接続、ユーザー認証、ルームの永続保存には対応していないよ。ネットワークによっては同じWi-Fiでも接続できない場合があるよ。招待QR・返事QRは第三者に見せないでね。</p></section>
- <footer>タカヒサのチャットルーム・ローカルP2P試作版</footer>
+ <footer>タカヒサのチャットルーム・ローカルP2P</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
 <script>
